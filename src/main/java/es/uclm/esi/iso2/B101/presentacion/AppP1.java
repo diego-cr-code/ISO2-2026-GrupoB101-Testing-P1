@@ -3,13 +3,16 @@ package es.uclm.esi.iso2.B101.presentacion;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.Scanner;
 
 import es.uclm.esi.iso2.B101.dominio.Estancia;
 
 public class AppP1 {
 
-    public static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    public static final DateTimeFormatter FORMATO = DateTimeFormatter
+            .ofPattern("dd/MM/uuuu HH:mm")
+            .withResolverStyle(ResolverStyle.STRICT);
     private static final Scanner lector = new Scanner(System.in);
 
     public static void main(String[] args) {

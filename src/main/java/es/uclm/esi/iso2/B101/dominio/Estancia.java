@@ -19,12 +19,13 @@ public class Estancia {
     private final LocalDateTime entrada;
     private final LocalDateTime salida;
 
-    public Estancia(LocalDateTime entrada, LocalDateTime salida) throws Exception {
+    public Estancia(LocalDateTime entrada, LocalDateTime salida)
+            throws FechaNulaException, SalidaAnteriorException {
         if (entrada == null || salida == null) {
-            throw new Exception("Las fechas de entrada y salida no pueden ser nulas.");
+            throw new FechaNulaException("Las fechas de entrada y salida no pueden ser nulas.");
         }
         if (salida.isBefore(entrada)) {
-            throw new Exception("La fecha de salida no puede ser anterior a la de entrada.");
+            throw new SalidaAnteriorException("La fecha de salida no puede ser anterior a la de entrada.");
         }
         this.entrada = entrada;
         this.salida = salida;
@@ -47,6 +48,8 @@ public class Estancia {
         long restoMinutos = minutosCobrables % MINUTOS_POR_DIA;
 
         BigDecimal costeResto = PRECIO_MINUTO.multiply(BigDecimal.valueOf(restoMinutos)).min(TOPE_DIARIO);
-        return TOPE_DIARIO.multiply(BigDecimal.valueOf(diasCompletos)).add(costeResto);
+        return TOPE_DIARIO.multiply(BigDecimal.valueOf(diasCompletos))
+                .add(costeResto)
+                .setScale(2);
     }
 }
