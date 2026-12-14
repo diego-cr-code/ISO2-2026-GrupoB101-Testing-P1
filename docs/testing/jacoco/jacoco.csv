@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+aparcamiento,es.uclm.esi.iso2.B101.presentacion,AppP1,3,64,0,2,1,21,1,4,1,3
+aparcamiento,es.uclm.esi.iso2.B101.dominio,FechaNulaException,0,4,0,0,0,2,0,1,0,1
+aparcamiento,es.uclm.esi.iso2.B101.dominio,Estancia,0,81,0,6,0,20,0,8,0,5
+aparcamiento,es.uclm.esi.iso2.B101.dominio,SalidaAnteriorException,0,4,0,0,0,2,0,1,0,1
